@@ -1,0 +1,6 @@
+{
+  "name": "Blackwood Manor",
+  "description": "A gothic haunted mansion escape puzzle game inspired by classic horror tales, with dynamic candlelight, atmospheric audio, local Room saves, cloud sync, and global speedrun leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

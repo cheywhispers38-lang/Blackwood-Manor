@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Blackwood Manor</string>
+    <string name="tagline_manor">Escape the Haunted Wings</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="signing_in">Unsealing Manor Gates…</string>
+    <string name="nav_manor">Manor</string>
+    <string name="nav_leaderboard">Rankings</string>
+    <string name="nav_lore">Grimoire</string>
+    <string name="nav_settings">Sanctuary</string>
+    <string name="sync_cloud_now">Sync Progress Now</string>
+    <string name="hint_button_label">Whisper Hint</string>
+    <string name="notification_channel_name">Manor Whispers &amp; Events</string>
+    <string name="notification_channel_desc">Timely gothic escape reminders and midnight manor challenges.</string>
+</resources>

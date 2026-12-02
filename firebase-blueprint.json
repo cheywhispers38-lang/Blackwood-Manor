@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cloud profile and aggregate escape progress for a signed-in investigator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Investigator display name (1 to 40 characters)."
+        },
+        "selectedDifficulty": {
+          "type": "string",
+          "enum": ["STORYTELLER", "INVESTIGATOR", "NIGHTMARE"],
+          "description": "Preferred difficulty mode."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total stars earned across chapters (0 to 15)."
+        },
+        "completedChaptersCount": {
+          "type": "integer",
+          "description": "Number of completed chapters (0 to 5)."
+        },
+        "totalBestTimeSeconds": {
+          "type": "integer",
+          "description": "Sum of best completion times in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "selectedDifficulty",
+        "totalStars",
+        "completedChaptersCount",
+        "totalBestTimeSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "Synced completion and unlock progress for a specific chapter and difficulty.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "chapterId": {
+          "type": "integer",
+          "description": "Chapter number from 1 to 5."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["STORYTELLER", "INVESTIGATOR", "NIGHTMARE"],
+          "description": "Difficulty mode for this record."
+        },
+        "unlocked": {
+          "type": "boolean",
+          "description": "Whether this chapter is unlocked."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether this chapter has been escaped."
+        },
+        "bestTimeSeconds": {
+          "type": "integer",
+          "description": "Fastest completion time in seconds."
+        },
+        "hintsUsed": {
+          "type": "integer",
+          "description": "Hints used in the best run."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Stars earned from 0 to 3."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "chapterId",
+        "difficulty",
+        "unlocked",
+        "completed",
+        "bestTimeSeconds",
+        "hintsUsed",
+        "stars",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public global speedrun leaderboard entry without PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Public investigator handle (1 to 30 characters)."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["STORYTELLER", "INVESTIGATOR", "NIGHTMARE"],
+          "description": "Difficulty tier for the leaderboard run."
+        },
+        "totalTimeSeconds": {
+          "type": "integer",
+          "description": "Combined completion time in seconds (1 to 864000)."
+        },
+        "chaptersCompleted": {
+          "type": "integer",
+          "description": "Number of chapters completed in this difficulty (1 to 5)."
+        },
+        "hintsUsed": {
+          "type": "integer",
+          "description": "Total hints used across completed chapters."
+        },
+        "publicEntry": {
+          "type": "boolean",
+          "description": "Must be true for public leaderboard visibility."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "playerName",
+        "difficulty",
+        "totalTimeSeconds",
+        "chaptersCompleted",
+        "hintsUsed",
+        "publicEntry",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private investigator profile and aggregate progression summary."
+    },
+    "/users/{userId}/chapter_progress/{progressId}": {
+      "schema": { "$ref": "#/entities/ChapterProgress" },
+      "description": "Private per-chapter and difficulty progression synced across devices."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global completion-time leaderboard entries readable by signed-in players."
+    }
+  }
+}
